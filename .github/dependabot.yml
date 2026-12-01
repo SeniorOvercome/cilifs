@@ -1,0 +1,85 @@
+version: 2
+
+# Minor and patch updates arrive as one pull request per ecosystem. Major
+# updates of npm, uv, docker and docker-compose dependencies are decided by
+# hand (a Postgres major needs a data migration, Node stays on the LTS line,
+# React / Tailwind majors are projects of their own), so Dependabot does not
+# propose them. GitHub Actions: one pull request for everything, majors
+# included, once a month.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+      # 0.5 needs eslint 10, a major not taken yet.
+      - dependency-name: eslint-plugin-react-refresh
+        versions:
+          - ">=0.5.0"
+
+  - package-ecosystem: uv
+    directory: /backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Update uv.lock only; the pyproject lower bounds stay where they are.
+    versioning-strategy: lockfile-only
+    groups:
+      uv-minor-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+
+  - package-ecosystem: docker
+    directories:
+      - /backend/services/orchestrator
+      - /backend/services/market_data
+      - /backend/services/md_ingester
+      - /frontend
+    schedule:
+      interval: monthly
+    groups:
+      docker-minor-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      docker-compose-minor-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

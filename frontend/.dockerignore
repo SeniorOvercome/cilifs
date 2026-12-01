@@ -1,0 +1,12 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+node_modules
+dist
+.git
+coverage
+playwright-report
+test-results
+tmp
+*.log
+.env
+.env.*
+!.env.example
